@@ -1,10 +1,10 @@
 "use client";
 
 import { INavItem } from "@/interfaces/NavItems.interface";
-import { Menu } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function Header() {
   const pathname = usePathname();
@@ -14,6 +14,18 @@ function Header() {
     setIsOpen(!isOpen);
     console.log(isOpen);
   };
+
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isOpen]);
 
   const navItems: INavItem[] = [
     { id: 1, name: "main", href: "/" },
@@ -42,11 +54,20 @@ function Header() {
         <Menu className="sm:hidden" onClick={showMenu} />
       </div>
 
+      {isOpen && (
+        <div
+          onClick={() => setIsOpen(false)}
+          className="fixed inset-0 bg-black/50 z-40"
+        />
+      )}
+
       <div
-        className={`fixed top-20 right-0 h-screen w-2/3 bg-red-500 z-50 py-10 px-6 transition-transform duration-500 ${
+        className={`fixed top-0 right-0 h-screen w-2/3 bg-white z-50 py-10 px-6 transition-transform duration-500 ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
+        <X onClick={() => setIsOpen(false)} className="fixed right-3 top-7" />
+
         <nav className="flex flex-col gap-y-6">
           {navItems.map(({ id, href, name }) => (
             <Link

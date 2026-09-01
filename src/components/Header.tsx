@@ -20,8 +20,8 @@ function Header() {
   ];
 
   return (
-    <header className="bg-red-500">
-      <div className="container mx-auto flex items-center justify-between">
+    <header className="">
+      <div className="container mx-auto flex items-center justify-between px-3 border-b py-7">
         <Link href={"/"}>Aleksi&apos;s Portfolio</Link>
 
         <nav className="flex gap-x-6 items-center">

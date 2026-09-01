@@ -6,12 +6,12 @@ import Technologies from "@/components/Technologies";
 
 export default function HomePage() {
   return (
-    <>
+    <main className="pt-10">
       <Hero />
       <About />
       <Technologies />
       <Portfolio />
       <Contact />
-    </>
+    </main>
   );
 }

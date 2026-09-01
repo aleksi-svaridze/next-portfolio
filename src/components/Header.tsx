@@ -1,16 +1,39 @@
+"use client";
+
+interface INavItem {
+  id: number;
+  name: string;
+  href: string;
+}
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 function Header() {
+  const pathname = usePathname();
+
+  const navItems: INavItem[] = [
+    { id: 1, name: "main", href: "/" },
+    { id: 2, name: "portfolio", href: "/portfolio" },
+    { id: 3, name: "about", href: "/about" },
+    { id: 4, name: "contact", href: "/contact" },
+  ];
+
   return (
     <header className="bg-red-500">
       <div className="container mx-auto flex items-center justify-between">
         <Link href={"/"}>Aleksi&apos;s Portfolio</Link>
 
         <nav className="flex gap-x-6 items-center">
-          <Link href={"/"}>Main</Link>
-          <Link href={"/portfolio"}>Portfolio</Link>
-          <Link href={"/about"}>About</Link>
-          <Link href={"/contact"}>Contact</Link>
+          {navItems.map(({ id, href, name }) => (
+            <Link
+              key={id}
+              href={href}
+              className={`${pathname === href ? `text-white` : `text-black`} capitalize`}
+            >
+              {name}
+            </Link>
+          ))}
         </nav>
       </div>
     </header>

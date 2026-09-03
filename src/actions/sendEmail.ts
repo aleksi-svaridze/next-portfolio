@@ -18,8 +18,9 @@ export async function sendEmail(formData: FormData) {
       text: `სახელი: ${name}\nმეილი: ${email}\n\n\nშეტყობინება:\n${message}`,
     });
 
-    return { success: true };
+    console.log(message);
   } catch (error) {
-    return { success: false, error };
+    // return { success: false, error };
+    console.log(error);
   }
 }

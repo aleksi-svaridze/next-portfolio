@@ -8,7 +8,7 @@ export default function ContactPage() {
 
         <form
           className="mt-10 w-full md:w-2/3 lg:w-1/2 mx-auto"
-          action={sendEmail as any}
+          action={sendEmail}
         >
           <div className="flex flex-col mb-10">
             <label htmlFor="name" className="mb-3 text-xs">

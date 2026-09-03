@@ -7,10 +7,8 @@ export default function ContactPage() {
         <h1 className="text-center">Contact page</h1>
 
         <form
-          className="mt-10 w-1/2 mx-auto"
-          action={async (formData) => {
-            await sendEmail(formData);
-          }}
+          className="mt-10 w-full md:w-2/3 lg:w-1/2 mx-auto"
+          action={sendEmail}
         >
           <div className="flex flex-col mb-10">
             <label htmlFor="name" className="mb-3 text-xs">

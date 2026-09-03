@@ -14,6 +14,7 @@ function Portfolio() {
                 src={item.image}
                 alt={item.title}
                 fill
+                loading="eager"
                 className="object-cover rounded"
               />
             </div>

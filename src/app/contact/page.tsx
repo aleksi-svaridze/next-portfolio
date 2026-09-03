@@ -1,10 +1,17 @@
+import { sendEmail } from "@/actions/sendEmail";
+
 export default function ContactPage() {
   return (
     <main className="py-20">
       <div className="container mx-auto">
         <h1 className="text-center">Contact page</h1>
 
-        <form className="mt-10 w-1/2 mx-auto">
+        <form
+          className="mt-10 w-1/2 mx-auto"
+          action={async (formData) => {
+            await sendEmail(formData);
+          }}
+        >
           <div className="flex flex-col mb-10">
             <label htmlFor="name" className="mb-3 text-xs">
               Your Name

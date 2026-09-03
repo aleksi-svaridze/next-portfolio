@@ -11,11 +11,11 @@ export async function sendEmail(formData: FormData) {
 
   try {
     await resend.emails.send({
-      from: "Portfolio <onboarding@resend.dev>",
+      from: "From Portfolio <onboarding@resend.dev>",
       to: "aleksi.svaridze82@gmail.com",
       subject: `ახალი შეტყობინება: ${name}`,
       replyTo: email,
-      text: `სახელი: ${name}\nმეილი: ${email}\n\nშეტყობინება:\n${message}`,
+      text: `სახელი: ${name}\nმეილი: ${email}\n\n\nშეტყობინება:\n${message}`,
     });
 
     return { success: true };
